@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Fitness Goals - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Fitness Goals</h1>
+<div class="grid grid-2">
+  <div>
+    {% for goal in goals %}
+      <div class="card">
+        <h3>{{ goal.title|default:goal.get_goal_type_display }} <span class="badge">{{ goal.get_status_display }}</span></h3>
+        <p>{{ goal.description }}</p>
+        <div class="progress-bar-track"><div class="progress-bar-fill" style="width:{{ goal.progress_percentage }}%;"></div></div>
+        <p>{{ goal.progress_percentage }}% complete{% if goal.target_date %} &middot; target {{ goal.target_date }}{% endif %}</p>
+        <form method="post" action="{% url 'goal_delete' goal.pk %}" data-confirm="Delete this goal?">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger" style="padding:0.3rem 0.7rem;font-size:0.8rem;">Delete</button>
+        </form>
+      </div>
+    {% empty %}
+      <p class="empty-state">No goals yet — create your first one.</p>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h3>New Goal</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Create Goal</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Nutrition - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Nutrition &amp; Meal Tracking</h1>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-value">{{ summary.total_calories }}</div><div class="stat-label">Calories Today</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ summary.total_protein_g }}g</div><div class="stat-label">Protein Today</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ weekly.avg_calories }}</div><div class="stat-label">Avg Calories (7d)</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ weekly.days_logged }}</div><div class="stat-label">Days Logged (7d)</div></div>
+</div>
+
+<div class="card"><h3>🤖 Wellness Insight</h3><p>{{ insight }}</p></div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Log a Meal</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in meal_form %}
+        <div class="form-field"><label>{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <button type="submit" class="btn">Add Meal</button>
+    </form>
+  </div>
+  <div>
+    {% for meal in meals %}
+      <div class="card">
+        <h3>{{ meal.name }} <span class="badge">{{ meal.get_meal_type_display }}</span></h3>
+        <p style="font-size:0.85rem;color:var(--color-text-muted);">{{ meal.date }}{% if meal.time %} at {{ meal.time }}{% endif %} &middot; {{ meal.total_calories }} kcal</p>
+        <ul>
+          {% for item in meal.food_items.all %}
+            <li>{{ item.name }} ({{ item.quantity }}) - {{ item.calories }} kcal</li>
+          {% endfor %}
+        </ul>
+        <form method="post" action="{% url 'add_food_item' meal.id %}" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          {% csrf_token %}
+          <input type="text" name="name" placeholder="Food name" required style="flex:2;">
+          <input type="text" name="quantity" placeholder="Qty" style="flex:1;">
+          <input type="number" step="0.1" name="calories" placeholder="kcal" style="flex:1;">
+          <input type="number" step="0.1" name="protein_g" placeholder="Protein g" style="flex:1;">
+          <input type="number" step="0.1" name="carbs_g" placeholder="Carbs g" style="flex:1;">
+          <input type="number" step="0.1" name="fat_g" placeholder="Fat g" style="flex:1;">
+          <button type="submit" class="btn btn-outline">Add</button>
+        </form>
+      </div>
+    {% empty %}
+      <p class="empty-state">No meals logged yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

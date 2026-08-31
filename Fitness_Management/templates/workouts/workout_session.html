@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Workout Session - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Workout Sessions</h1>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Log a Session</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Session</button>
+    </form>
+  </div>
+  <div>
+    {% for session in sessions %}
+      <div class="card">
+        <h3>{{ session.scheduled_date }} <span class="badge">{{ session.get_status_display }}</span></h3>
+        <p>Duration: {{ session.total_duration_minutes|default:"-" }} min &middot; Calories: {{ session.calories_burned|default:"-" }}</p>
+        {% if session.mood %}<p>Mood: {{ session.get_mood_display }}</p>{% endif %}
+        {% if session.notes %}<p>{{ session.notes }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="empty-state">No sessions logged yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

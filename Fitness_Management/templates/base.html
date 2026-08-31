@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Fitness Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="navbar">
+    <a href="{% url 'home' %}" class="brand">AI Fitness <span>Hub</span></a>
+    <nav>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'goals' %}">Goals</a>
+        <a href="{% url 'exercises' %}">Exercises</a>
+        <a href="{% url 'workouts' %}">Workouts</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'nutrition' %}">Nutrition</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+        <a href="{% url 'recommendations' %}">Recommendations</a>
+        <a href="{% url 'challenges' %}">Challenges</a>
+        <a href="{% url 'ai_assistant' %}">AI Assistant</a>
+        <form method="get" action="{% url 'search' %}">
+          <input class="search-input" type="search" name="q" placeholder="Search...">
+        </form>
+        <a href="{% url 'profile' %}">Profile</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary" style="padding:0.3rem 0.8rem;font-size:0.85rem;">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer>AI Fitness Hub &mdash; personalized workout, nutrition &amp; wellness management.</footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/charts.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

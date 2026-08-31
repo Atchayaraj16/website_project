@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ exercise.name }} - AI Fitness Hub{% endblock %}
+{% block content %}
+<a href="{% url 'exercises' %}">&larr; Back to Exercises</a>
+<div class="card" style="margin-top:1rem;">
+  <h1>{{ exercise.name }}</h1>
+  <span class="badge difficulty-{{ exercise.difficulty }}">{{ exercise.get_difficulty_display }}</span>
+  <span class="badge">{{ exercise.get_category_display }}</span>
+  <span class="badge">{{ exercise.get_muscle_group_display }}</span>
+  <span class="badge">{{ exercise.get_equipment_display }}</span>
+
+  <h3>Instructions</h3>
+  <p>{{ exercise.instructions }}</p>
+
+  <div class="grid grid-4">
+    <div><strong>Sets</strong><p>{{ exercise.default_sets }}</p></div>
+    <div><strong>Reps</strong><p>{{ exercise.default_reps }}</p></div>
+    <div><strong>Rest</strong><p>{{ exercise.rest_seconds }}s</p></div>
+    <div><strong>Est. Calories</strong><p>{{ exercise.estimated_calories }} kcal</p></div>
+  </div>
+
+  {% if exercise.safety_notes %}
+    <h3>Safety Notes</h3>
+    <p>{{ exercise.safety_notes }}</p>
+  {% endif %}
+
+  {% if exercise.video_url %}<p><a href="{{ exercise.video_url }}" target="_blank" rel="noopener">Watch demonstration video</a></p>{% endif %}
+</div>
+{% endblock %}

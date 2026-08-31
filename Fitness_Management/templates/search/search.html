@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Search - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Search Results for "{{ results.query }}"</h1>
+<p>{{ results.total }} result(s) found.</p>
+
+<h2>Exercises</h2>
+<div class="grid grid-3">
+  {% for exercise in results.exercises %}
+    <div class="card"><h3><a href="{% url 'exercise_detail' exercise.pk %}">{{ exercise.name }}</a></h3><span class="badge">{{ exercise.get_muscle_group_display }}</span></div>
+  {% empty %}<p class="empty-state">No matching exercises.</p>{% endfor %}
+</div>
+
+{% if results.workout_plans %}
+<h2>Workout Plans</h2>
+<div class="grid grid-3">
+  {% for plan in results.workout_plans %}
+    <div class="card"><h3><a href="{% url 'workout_detail' plan.pk %}">{{ plan.name }}</a></h3></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if results.goals %}
+<h2>Goals</h2>
+<div class="grid grid-3">
+  {% for goal in results.goals %}
+    <div class="card"><h3>{{ goal.title|default:goal.get_goal_type_display }}</h3></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if results.meals %}
+<h2>Meals</h2>
+<div class="grid grid-3">
+  {% for meal in results.meals %}
+    <div class="card"><h3>{{ meal.name }}</h3></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

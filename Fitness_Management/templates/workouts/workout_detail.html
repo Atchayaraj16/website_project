@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ plan.name }} - AI Fitness Hub{% endblock %}
+{% block content %}
+<a href="{% url 'workouts' %}">&larr; Back to Workout Plans</a>
+<div class="card" style="margin-top:1rem;">
+  <h1>{{ plan.name }}</h1>
+  <span class="badge difficulty-{{ plan.difficulty }}">{{ plan.get_difficulty_display }}</span>
+  <span class="badge">{{ plan.get_plan_type_display }}</span>
+  <p>{{ plan.description }}</p>
+  {% if plan.ai_explanation %}<p><em>{{ plan.ai_explanation }}</em></p>{% endif %}
+</div>
+
+{% for day, exercises in exercises_by_day.items %}
+  <div class="card">
+    <h3>{{ day }}</h3>
+    <table>
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead>
+      <tbody>
+        {% for we in exercises %}
+          <tr>
+            <td><a href="{% url 'exercise_detail' we.exercise.pk %}">{{ we.exercise.name }}</a></td>
+            <td>{{ we.sets }}</td>
+            <td>{{ we.reps|default:"-" }}</td>
+            <td>{{ we.rest_seconds }}s</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% empty %}
+  <p class="empty-state">No exercises scheduled yet for this plan.</p>
+{% endfor %}
+{% endblock %}

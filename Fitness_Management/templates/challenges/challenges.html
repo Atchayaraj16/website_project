@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Challenges - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Challenges</h1>
+<div class="grid grid-3">
+  {% for challenge in challenges %}
+    <div class="card">
+      <h3>{{ challenge.name }} {% if challenge.id in user_achievement_challenge_ids %}<span class="badge">Earned</span>{% endif %}</h3>
+      <span class="badge">{{ challenge.get_challenge_type_display }}</span>
+      <p>{{ challenge.description }}</p>
+      <p style="font-size:0.85rem;">Target: {{ challenge.target_value }} &middot; {{ challenge.start_date }} - {{ challenge.end_date }}</p>
+    </div>
+  {% empty %}
+    <p class="empty-state">No active challenges right now.</p>
+  {% endfor %}
+</div>
+<p><a href="{% url 'achievements' %}" class="btn btn-outline">View Your Achievements</a></p>
+{% endblock %}

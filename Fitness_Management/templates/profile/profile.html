@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Profile - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Your Profile</h1>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Profile Details</h3>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Profile</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Summary</h3>
+    <p><strong>BMI:</strong> {{ profile.bmi|default:"Add height/weight to calculate" }}</p>
+    <p><strong>Fitness Level:</strong> {{ profile.get_fitness_level_display }}</p>
+    <p><strong>Preferred Workout:</strong> {{ profile.get_preferred_workout_type_display }}</p>
+    <p><strong>Diet Preference:</strong> {{ profile.get_diet_preference_display }}</p>
+    <p><strong>Privacy:</strong> {% if profile.is_private %}Private profile{% else %}Visible{% endif %}</p>
+  </div>
+</div>
+{% endblock %}

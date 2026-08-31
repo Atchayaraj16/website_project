@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Habits - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>😴 Sleep &amp; Habit Tracking</h1>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Log a Habit Entry</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field"><label>{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Habit Log</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Sleep Trend (14 days)</h3>
+    <div class="chart-container"><canvas id="sleepTrendChart"></canvas></div>
+  </div>
+</div>
+<div class="card">
+  <h3>History</h3>
+  <table>
+    <thead><tr><th>Date</th><th>Sleep (hrs)</th><th>Quality</th><th>Steps</th><th>Mood</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+        <tr><td>{{ log.date }}</td><td>{{ log.sleep_hours|default:"-" }}</td><td>{{ log.get_sleep_quality_display }}</td><td>{{ log.steps|default:"-" }}</td><td>{{ log.mood }}</td></tr>
+      {% empty %}<tr><td colspan="5" class="empty-state">No habit logs yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+{{ trend|json_script:"sleep-trend-data" }}
+<script>
+  const sleepTrend = JSON.parse(document.getElementById('sleep-trend-data').textContent);
+  renderLineChart('sleepTrendChart', sleepTrend.map(p => p.date), sleepTrend.map(p => p.sleep_hours), 'Sleep (hours)');
+</script>
+{% endblock %}

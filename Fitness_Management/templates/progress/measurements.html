@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Measurements - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Body Measurements</h1>
+<div class="card">
+  <table>
+    <thead><tr><th>Date</th><th>Weight</th><th>Chest</th><th>Waist</th><th>Hip</th><th>Arm</th><th>Thigh</th></tr></thead>
+    <tbody>
+      {% for m in measurements %}
+        <tr>
+          <td>{{ m.date }}</td><td>{{ m.weight_kg|default:"-" }}</td><td>{{ m.chest_cm|default:"-" }}</td>
+          <td>{{ m.waist_cm|default:"-" }}</td><td>{{ m.hip_cm|default:"-" }}</td><td>{{ m.arm_cm|default:"-" }}</td><td>{{ m.thigh_cm|default:"-" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="empty-state">No measurements logged yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

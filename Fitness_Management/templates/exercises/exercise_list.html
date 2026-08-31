@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Exercises - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Exercise Library</h1>
+<form method="get" class="filters">
+  <input type="text" name="q" placeholder="Search exercises..." value="{{ filters.q|default:'' }}">
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for value, label in categories %}
+      <option value="{{ value }}" {% if filters.category == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="muscle_group">
+    <option value="">All Muscle Groups</option>
+    {% for value, label in muscle_groups %}
+      <option value="{{ value }}" {% if filters.muscle_group == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="difficulty">
+    <option value="">All Difficulties</option>
+    {% for value, label in difficulties %}
+      <option value="{{ value }}" {% if filters.difficulty == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn">Filter</button>
+</form>
+
+<div class="grid grid-3">
+  {% for exercise in page_obj %}
+    <div class="card">
+      <h3><a href="{% url 'exercise_detail' exercise.pk %}">{{ exercise.name }}</a></h3>
+      <span class="badge difficulty-{{ exercise.difficulty }}">{{ exercise.get_difficulty_display }}</span>
+      <span class="badge">{{ exercise.get_muscle_group_display }}</span>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:0.5rem;">{{ exercise.instructions|truncatewords:18 }}</p>
+      <p style="font-size:0.8rem;">~{{ exercise.estimated_calories }} kcal &middot; {{ exercise.duration_minutes }} min</p>
+    </div>
+  {% empty %}
+    <p class="empty-state">No exercises match your filters.</p>
+  {% endfor %}
+</div>
+
+<div class="pagination">
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+</div>
+{% endblock %}

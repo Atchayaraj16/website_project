@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Workout Plans - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Workout Plans</h1>
+<form method="post" action="{% url 'generate_ai_workout' %}" style="margin-bottom:1rem;">
+  {% csrf_token %}
+  <button type="submit" class="btn">🤖 Generate AI Workout Plan</button>
+</form>
+
+<div class="grid grid-2">
+  <div>
+    {% for plan in plans %}
+      <div class="card">
+        <h3><a href="{% url 'workout_detail' plan.pk %}">{{ plan.name }}</a></h3>
+        <span class="badge difficulty-{{ plan.difficulty }}">{{ plan.get_difficulty_display }}</span>
+        <span class="badge">{{ plan.get_plan_type_display }}</span>
+        <p>{{ plan.description|truncatewords:20 }}</p>
+        <p style="font-size:0.85rem;">{{ plan.days_per_week }} days/week &middot; {{ plan.total_exercise_count }} exercises</p>
+        <form method="post" action="{% url 'workout_delete' plan.pk %}" data-confirm="Delete this workout plan?">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger" style="padding:0.3rem 0.7rem;font-size:0.8rem;">Delete</button>
+        </form>
+      </div>
+    {% empty %}
+      <p class="empty-state">No workout plans yet.</p>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h3>Create Manual Plan</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Create Plan</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

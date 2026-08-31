@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Hydration - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>💧 Hydration Tracking</h1>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Log Water Intake</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field"><label>{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      <button type="submit" class="btn">Log Hydration</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Trend (14 days)</h3>
+    <div class="chart-container"><canvas id="hydrationTrendChart"></canvas></div>
+  </div>
+</div>
+<div class="card">
+  <h3>History</h3>
+  <table>
+    <thead><tr><th>Date</th><th>Amount (ml)</th></tr></thead>
+    <tbody>
+      {% for log in logs %}<tr><td>{{ log.date }}</td><td>{{ log.amount_ml }}</td></tr>{% empty %}<tr><td colspan="2" class="empty-state">No logs yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+{{ trend|json_script:"hydration-trend-data" }}
+<script>
+  const hydrationTrend = JSON.parse(document.getElementById('hydration-trend-data').textContent);
+  renderBarChart('hydrationTrendChart', hydrationTrend.map(p => p.date), hydrationTrend.map(p => p.total_ml), 'Hydration (ml)');
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Recommendations - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Recommendations</h1>
+
+<form method="get" class="filters">
+  <select name="category" onchange="this.form.submit()">
+    <option value="">All Categories</option>
+    {% for value, label in categories %}
+      <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<h2>Recommended Exercises</h2>
+<div class="grid grid-3">
+  {% for rec in exercise_recs %}
+    <div class="card">
+      <h3><a href="{% url 'exercise_detail' rec.exercise.pk %}">{{ rec.exercise.name }}</a></h3>
+      <span class="badge difficulty-{{ rec.exercise.difficulty }}">{{ rec.exercise.get_difficulty_display }}</span>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);">{{ rec.reason }}</p>
+      <p style="font-size:0.8rem;">Score: {{ rec.score }}</p>
+    </div>
+  {% empty %}
+    <p class="empty-state">No exercise recommendations available yet — complete your profile and goals.</p>
+  {% endfor %}
+</div>
+
+<h2>Recommended Workout Plans</h2>
+<div class="grid grid-3">
+  {% for rec in plan_recs %}
+    <div class="card">
+      <h3><a href="{% url 'workout_detail' rec.workout_plan.pk %}">{{ rec.workout_plan.name }}</a></h3>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);">{{ rec.reason }}</p>
+      <p style="font-size:0.8rem;">Score: {{ rec.score }}</p>
+    </div>
+  {% empty %}
+    <p class="empty-state">No workout plan recommendations yet — create a plan first.</p>
+  {% endfor %}
+</div>
+{% endblock %}

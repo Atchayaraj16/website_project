@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Achievements - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>🏅 Your Achievements</h1>
+<div class="grid grid-3">
+  {% for achievement in achievements %}
+    <div class="card">
+      <h3>{{ achievement.badge_icon }} {{ achievement.name }}</h3>
+      <p>{{ achievement.description }}</p>
+      <p style="font-size:0.8rem;color:var(--color-text-muted);">Earned {{ achievement.earned_at|date:"M d, Y" }}</p>
+    </div>
+  {% empty %}
+    <p class="empty-state">No achievements yet — keep training to earn your first badge!</p>
+  {% endfor %}
+</div>
+{% endblock %}

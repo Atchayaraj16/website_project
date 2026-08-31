@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}AI Fitness Assistant - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>🤖 AI Fitness Assistant</h1>
+
+<div class="card">
+  <form method="post" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+    {% csrf_token %}
+    <select name="persona">
+      {% for value, label in personas %}
+        <option value="{{ value }}" {% if session.persona == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="level">
+      {% for value, label in levels %}
+        <option value="{{ value }}" {% if session.level == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <input type="text" name="question" placeholder="Ask about workouts, nutrition, progress..." style="flex:1;min-width:220px;padding:0.55rem;border-radius:8px;border:1px solid var(--color-border);" required>
+    <button type="submit" class="btn">Ask</button>
+  </form>
+
+  <div class="chat-window" id="chat-window">
+    {% for message in chat_messages %}
+      <div class="chat-bubble {{ message.role }}">{{ message.content }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Try asking:</h3>
+  <ul>
+    <li>Create a 4-day workout plan for muscle building.</li>
+    <li>Suggest a 30-minute home workout.</li>
+    <li>What exercises can target my legs?</li>
+    <li>Analyze my workout progress this month.</li>
+    <li>Explain progressive overload in simple terms.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'js/ai_chat.js' %}"></script>
+{% endblock %}

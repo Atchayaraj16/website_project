@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Statistics - AI Fitness Hub{% endblock %}
+{% block content %}
+<h1>Fitness Statistics</h1>
+<form method="get" class="filters">
+  <select name="period" onchange="this.form.submit()">
+    <option value="weekly" {% if period == 'weekly' %}selected{% endif %}>Weekly</option>
+    <option value="monthly" {% if period == 'monthly' %}selected{% endif %}>Monthly</option>
+  </select>
+</form>
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-value">{{ stats.workout_frequency_30d.completed }}</div><div class="stat-label">Workouts (30d)</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ stats.completion_rate }}%</div><div class="stat-label">Completion Rate</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ stats.streak }}</div><div class="stat-label">Current Streak</div></div>
+  <div class="card stat-card"><div class="stat-value">{{ stats.avg_duration }} min</div><div class="stat-label">Avg Duration</div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card"><h3>Muscle Group Distribution</h3><div class="chart-container"><canvas id="muscleChart"></canvas></div></div>
+  <div class="card"><h3>Difficulty Distribution</h3><div class="chart-container"><canvas id="difficultyChart"></canvas></div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card"><h3>Weight Trend</h3><div class="chart-container"><canvas id="weightTrendChart"></canvas></div></div>
+  <div class="card"><h3>Calories Trend</h3><div class="chart-container"><canvas id="caloriesTrendChart"></canvas></div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card"><h3>Nutrition Trend</h3><div class="chart-container"><canvas id="nutritionTrendChart"></canvas></div></div>
+  <div class="card"><h3>Hydration Trend</h3><div class="chart-container"><canvas id="hydrationStatsChart"></canvas></div></div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+{{ stats.muscle_group_distribution|json_script:"muscle-data" }}
+{{ stats.difficulty_distribution|json_script:"difficulty-data" }}
+{{ stats.weight_trend|json_script:"weight-trend-data" }}
+{{ stats.calories_trend|json_script:"calories-trend-data" }}
+{{ stats.nutrition_trend|json_script:"nutrition-trend-data" }}
+{{ stats.hydration_trend|json_script:"hydration-stats-data" }}
+<script>
+  (function () {
+    const muscleData = JSON.parse(document.getElementById('muscle-data').textContent);
+    renderDoughnutChart('muscleChart', Object.keys(muscleData), Object.values(muscleData));
+
+    const difficultyData = JSON.parse(document.getElementById('difficulty-data').textContent);
+    renderDoughnutChart('difficultyChart', Object.keys(difficultyData), Object.values(difficultyData));
+
+    const weightTrend = JSON.parse(document.getElementById('weight-trend-data').textContent);
+    renderLineChart('weightTrendChart', weightTrend.map(p => p.date), weightTrend.map(p => p.weight_kg), 'Weight (kg)');
+
+    const caloriesTrend = JSON.parse(document.getElementById('calories-trend-data').textContent);
+    renderLineChart('caloriesTrendChart', caloriesTrend.map(p => p.date), caloriesTrend.map(p => p.calories), 'Calories');
+
+    const nutritionTrend = JSON.parse(document.getElementById('nutrition-trend-data').textContent);
+    renderLineChart('nutritionTrendChart', nutritionTrend.map(p => p.date), nutritionTrend.map(p => p.calories), 'Calories');
+
+    const hydrationStats = JSON.parse(document.getElementById('hydration-stats-data').textContent);
+    renderBarChart('hydrationStatsChart', hydrationStats.map(p => p.date), hydrationStats.map(p => p.total_ml), 'Hydration (ml)');
+  })();
+</script>
+{% endblock %}

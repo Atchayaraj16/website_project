@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}AI Fitness Hub - Train Smarter{% endblock %}
+{% block content %}
+<div class="hero" style="border-radius:16px;">
+  <h1>Train Smarter with AI Fitness Hub</h1>
+  <p>Personalized workout plans, progress predictions, nutrition tracking and an AI fitness assistant — all in one platform.</p>
+  <a href="{% url 'register' %}" class="btn">Get Started</a>
+  <a href="{% url 'login' %}" class="btn btn-outline" style="background:transparent;color:#fff;border-color:#fff;margin-left:0.5rem;">Login</a>
+</div>
+
+<div class="grid grid-3" style="margin-top:2rem;">
+  <div class="card">
+    <h3>🏋️ Personalized Plans</h3>
+    <p>AI-generated workout plans tailored to your goals, fitness level and available equipment.</p>
+  </div>
+  <div class="card">
+    <h3>📈 Progress Prediction</h3>
+    <p>Statistical projections of your goal completion, weight trend and consistency — as clear estimates, not guarantees.</p>
+  </div>
+  <div class="card">
+    <h3>🤖 AI Fitness Assistant</h3>
+    <p>Ask natural-language questions about workouts, nutrition, and your own progress, any time.</p>
+  </div>
+</div>
+{% endblock %}
